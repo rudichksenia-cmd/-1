@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №4 — Тест JS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+    <header class="quiz-page-header">
+        <div class="student-info">
+            <p>Група: <strong>ТР-52</strong> | Студентка: <strong>Рудич Ксенія Юріївна</strong></p>
+            <h1>КОМПЛЕКСНИЙ ТЕСТ: JS, DOM, ОБ'ЄКТИ, ФОРМИ</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">На головну</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="start-screen" class="quiz-box">
+            <h2>Вхід до тестування</h2>
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Ваше ім'я та прізвище:</label>
+                    <input type="text" id="username" name="username" required minlength="3" placeholder="Наприклад: Ксенія Рудич">
+                    <span class="error-msg" id="name-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="usergroup">Група:</label>
+                    <input type="text" id="usergroup" name="usergroup" required pattern="[А-ЯІЇЄҐа-яіїєґA-Za-z]{2}-\d{2}" placeholder="Наприклад: ТР-52">
+                    <span class="error-msg" id="group-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Оберіть рівень складності:</label>
+                    <select id="difficulty" name="difficulty">
+                        <option value="easy">Початковий</option>
+                        <option value="medium">Середній</option>
+                        <option value="hard">Складний</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">Почати тест</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="quiz-screen" class="quiz-box hidden">
+            <div class="quiz-status-bar">
+                <span id="progress-text">Питання 1 з 10</span>
+                <span id="current-score">Бали: 0</span>
+            </div>
+
+            <div id="question-container"></div>
+
+            <div class="quiz-controls">
+                <button id="next-btn" type="button">Відповісти / Далі</button>
+            </div>
+        </section>
+
+        <section id="result-screen" class="quiz-box hidden">
+            <h2>Результати тестування</h2>
+            <div id="result-summary"></div>
+
+            <div class="form-actions">
+                <button id="restart-btn" type="button">Пройти ще раз</button>
+            </div>
+
+            <hr style="margin: 20px 0;">
+            <h3>Історія спроб (localStorage)</h3>
+            <div id="history-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright © 2026 | КПІ ім. Ігоря Сікорського | Лабораторна робота №4</p>
+    </footer>
+
+    <script src="js/questions.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+</html>

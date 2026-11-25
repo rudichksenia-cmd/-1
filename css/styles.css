@@ -29,8 +29,8 @@ main {
 
 header {
     display: flex;
-    flex-direction: column; /* Розташовуємо заголовок над меню */
-    align-items: center; /* Центруємо елементи */
+    flex-direction: column;
+    align-items: center;
     padding: 20px;
     background: linear-gradient(to bottom, #ffffff, #e6e6e6);
     border: 2px solid #2c3e50;
@@ -39,8 +39,8 @@ header {
 
 @media (min-width: 768px) {
     header {
-        flex-direction: row; /* Горизонтальне розташування */
-        justify-content: space-between; /* Розносимо по краях */
+        flex-direction: row;
+        justify-content: space-between; 
     }
 }
 
@@ -81,23 +81,20 @@ blockquote {
     font-style: italic;
 }
 
-/* Перетворюємо галерею на Grid-контейнер */
 #photo {
     display: grid;
-    gap: 1.5rem; /* Відстань між фотографіями */
-    /* Автоматично створюємо адаптивні колонки з мінімальною шириною 250px */
+    gap: 1.5rem;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     text-align: center;
     padding: 15px;
 }
 
-/* Прибираємо margin та display: inline-block з figure, оскільки тепер ними керує Grid */
 figure {
     background: #eee;
     padding: 10px;
     border-radius: 8px; 
-    margin: 0; /* Оновлено */
-    width: 100%; /* Фото займатиме всю ширину комірки Grid */
+    margin: 0; 
+    width: 100%;
 }
 
 figure {
@@ -354,9 +351,7 @@ button:active {
     background: #2980b9;
 }
 
-/*   МЕДІА-ЗАПИТИ ДЛЯ АДАПТИВНОСТІ */
-
-/* 1. Breakpoint для планшетів: зміна таблиці хронології та форми входу*/
+/* 1. Breakpoint для планшетів*/
 @media (max-width: 992px) {
     .login-form { 
         width: 80%; 
@@ -373,7 +368,7 @@ button:active {
     }
 }
 
-/* 2. Breakpoint для великих телефонів: адаптація навігації*/
+/* 2. Breakpoint для великих телефонів*/
 @media (max-width: 768px) {
     nav ul {
         flex-direction: column; 
@@ -391,7 +386,7 @@ button:active {
     }
 }
 
-/* 3. Breakpoint для малих смартфонів: спрощення блоків */
+/* 3. Breakpoint для малих смартфонів*/
 @media (max-width: 480px) {
     main {
         padding: 15px; 
