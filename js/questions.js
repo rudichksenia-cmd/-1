@@ -1,132 +1,131 @@
 const QUESTIONS_BANK = {
-    
     easy: [
         {
             id: 'e1',
             type: 'radio',
-            text: 'Яке ключове слово використовується для оголошення константи в JavaScript?',
-            options: ['const', 'let', 'var', 'static'],
-            correct: 'const',
+            text: 'Що таке функція зворотного виклику (callback) у JavaScript?',
+            options: [
+                'Функція, передана як аргумент іншій функції для виклику пізніше',
+                'Функція, яка завжди повертає число',
+                'Цикл для перебору масивів',
+                'Вбудований об’єкт для роботи з DOM'
+            ],
+            correct: 'Функція, передана як аргумент іншій функції для виклику пізніше',
             points: 1
         },
         {
             id: 'e2',
             type: 'radio',
-            text: 'Який метод DOM повертає елемент за його унікальним атрибутом id?',
-            options: ['document.getElementById()', 'document.getElementsByClassName()', 'document.getElementsByTagName()', 'document.querySelectorAll()'],
-            correct: 'document.getElementById()',
+            text: 'Яка функція виконує код одноразово через задану кількість мілісекунд?',
+            options: ['setTimeout()', 'setInterval()', 'clearTimeout()', 'Promise.all()'],
+            correct: 'setTimeout()',
             points: 1
         },
         {
             id: 'e3',
             type: 'radio',
-            text: 'Що таке DOM у веб-розробці?',
-            options: [
-                'Об’єктна модель документа у вигляді дерева вузлів',
-                'Мова стилів для оформлення сторінок',
-                'Серверна база даних браузера',
-                'Протокол передачі даних'
-            ],
-            correct: 'Об’єктна модель документа у вигляді дерева вузлів',
+            text: 'Скільки станів має об’єкт Promise у JavaScript?',
+            options: ['3 (pending, fulfilled, rejected)', '2 (true, false)', '4 (init, run, done, stop)', '1 (active)'],
+            correct: '3 (pending, fulfilled, rejected)',
             points: 1
         },
         {
             id: 'e4',
             type: 'checkbox',
-            text: 'Оберіть примітивні типи даних у JavaScript:',
-            options: ['string', 'number', 'boolean', 'Array'],
-            correct: ['string', 'number', 'boolean'],
+            text: 'Оберіть можливі стани Promise:',
+            options: ['pending', 'fulfilled', 'rejected', 'paused'],
+            correct: ['pending', 'fulfilled', 'rejected'],
             points: 2
         },
         {
             id: 'e5',
             type: 'checkbox',
-            text: 'Які події належать до подій миші?',
-            options: ['click', 'mouseover', 'keydown', 'dblclick'],
-            correct: ['click', 'mouseover', 'dblclick'],
+            text: 'Які функції належать до таймерів у JavaScript?',
+            options: ['setTimeout', 'setInterval', 'clearInterval', 'addEventListener'],
+            correct: ['setTimeout', 'setInterval', 'clearInterval'],
             points: 2
         },
         {
             id: 'e6',
             type: 'select',
-            text: 'Яка властивість змінює лише текстовий вміст елемента (без розбору HTML-тегів)?',
-            options: ['textContent', 'innerHTML', 'outerHTML', 'value'],
-            correct: 'textContent',
+            text: 'Який метод Promise використовується для обробки успішного результату?',
+            options: ['.then()', '.catch()', '.finally()', '.reject()'],
+            correct: '.then()',
             points: 1
         },
         {
             id: 'e7',
             type: 'select',
-            text: 'Який HTML5-атрибут робить поле форми обов’язковим для заповнення?',
-            options: ['required', 'readonly', 'placeholder', 'pattern'],
-            correct: 'required',
+            text: 'Який метод Promise використовується для перехоплення помилки?',
+            options: ['.catch()', '.then()', '.resolve()', '.map()'],
+            correct: '.catch()',
             points: 1
         },
         {
             id: 'e8',
             type: 'blank',
-            text: 'Заповніть пропуск, щоб додати клас "active" до елемента:',
-            codeTemplate: 'element.classList.___("active");',
-            correct: 'add',
+            text: 'Заповніть пропуск, щоб створити новий проміс:',
+            codeTemplate: 'const p = new ___((resolve, reject) => { resolve("OK"); });',
+            correct: 'Promise',
             points: 1
         },
         {
             id: 'e9',
             type: 'blank',
-            text: 'Заповніть пропуск, щоб створити новий елемент <div> у DOM:',
-            codeTemplate: 'const box = document.___("div");',
-            correct: 'createElement',
+            text: 'Заповніть пропуск, щоб зупинити інтервал, створений через setInterval:',
+            codeTemplate: '___(timerId);',
+            correct: 'clearInterval',
             points: 1
         },
         {
             id: 'e10',
             type: 'debug',
-            text: 'Виправте помилку в коді оголошення змінної, значення якої змінюється:',
-            buggyCode: 'const count = 0; count = 5;',
-            correct: 'let count = 0; count = 5;',
+            text: 'Виправте помилку в назві функції таймера (затримка 1 секунда):',
+            buggyCode: 'setTimeOut(() => console.log("Hi"), 1000);',
+            correct: 'setTimeout(() => console.log("Hi"), 1000);',
             points: 2
         },
         {
             id: 'e11',
             type: 'debug',
-            text: 'Виправте помилку в назві методу для пошуку елемента за id:',
-            buggyCode: 'const el = document.getElementByID("header");',
-            correct: 'const el = document.getElementById("header");',
+            text: 'Виправте помилку у виклику методу обробки успішного промісу:',
+            buggyCode: 'promise.than(res => console.log(res));',
+            correct: 'promise.then(res => console.log(res));',
             points: 2
         },
         {
             id: 'e12',
             type: 'code',
-            text: 'Напишіть рядок коду JS, який оголошує об’єкт user з властивістю name.',
-            expectedKeywords: ['user', 'name', '{', '}'],
+            text: 'Напишіть виклик setTimeout, який виводить "Done" у консоль через 1000 мс.',
+            expectedKeywords: ['setTimeout', 'console.log', '1000'],
             points: 2
         },
         {
             id: 'e13',
             type: 'code',
-            text: 'Напишіть рядок коду JS, який вибирає перший елемент з класом .btn за допомогою querySelector.',
-            expectedKeywords: ['document.querySelector', '.btn'],
+            text: 'Напишіть створення промісу, який одразу виконується успішно через Promise.resolve("OK").',
+            expectedKeywords: ['Promise.resolve', 'OK'],
             points: 2
         },
         {
             id: 'e14',
             type: 'dnd',
-            text: 'Встановіть відповідність між методами classList та їхньою дією:',
+            text: 'Встановіть відповідність між станами Promise та їх значенням:',
             pairs: {
-                'classList.add()': 'Додає клас до елемента',
-                'classList.remove()': 'Видаляє клас з елемента',
-                'classList.toggle()': 'Перемикає наявність класу'
+                'pending': 'Очікування результату',
+                'fulfilled': 'Успішно виконано',
+                'rejected': 'Виконано з помилкою'
             },
             points: 3
         },
         {
             id: 'e15',
             type: 'dnd',
-            text: 'Встановіть відповідність між типом елемента форми та властивістю для отримання значення:',
+            text: 'Встановіть відповідність між методами Promise та їх призначенням:',
             pairs: {
-                'input type="text"': 'input.value',
-                'input type="checkbox"': 'checkbox.checked',
-                'select': 'select.selectedIndex'
+                '.then()': 'Обробляє успішний результат',
+                '.catch()': 'Обробляє помилку (відхилення)',
+                '.finally()': 'Виконується завжди після завершення'
             },
             points: 3
         }
@@ -136,124 +135,138 @@ const QUESTIONS_BANK = {
         {
             id: 'm1',
             type: 'radio',
-            text: 'Який метод скасовує стандартну дію браузера (наприклад, перезавантаження сторінки при submit форми)?',
-            options: ['event.preventDefault()', 'event.stopPropagation()', 'event.cancel()', 'return true'],
-            correct: 'event.preventDefault()',
+            text: 'Що таке "Callback Hell" (пекло колбеків)?',
+            options: [
+                'Глибока вкладеність callback-функцій, яка ускладнює читання та підтримку коду',
+                'Помилка синтаксису при оголошенні стрілкової функції',
+                'Нескінченний цикл while(true)',
+                'Стан, коли проміс не має методу catch'
+            ],
+            correct: 'Глибока вкладеність callback-функцій, яка ускладнює читання та підтримку коду',
             points: 1
         },
         {
             id: 'm2',
             type: 'radio',
-            text: 'Що повертає метод document.querySelectorAll()?',
-            options: ['Статичний NodeList', 'Живу HTMLCollection', 'Звичайний масив Array', 'Один DOM-елемент'],
-            correct: 'Статичний NodeList',
+            text: 'Що повертає метод .then() у Promise?',
+            options: ['Новий об’єкт Promise', 'Завжди undefined', 'Масив результатів', 'Рядок тексту'],
+            correct: 'Новий об’єкт Promise',
             points: 1
         },
         {
             id: 'm3',
             type: 'radio',
-            text: 'Який метод масиву створює новий масив, застосовуючи функцію до кожного елемента?',
-            options: ['map()', 'forEach()', 'find()', 'push()'],
-            correct: 'map()',
+            text: 'Яке ключове слово перед оголошенням функції змушує її завжди повертати Promise?',
+            options: ['async', 'await', 'defer', 'sync'],
+            correct: 'async',
             points: 1
         },
         {
             id: 'm4',
             type: 'checkbox',
-            text: 'Які методи використовуються для роботи з localStorage?',
-            options: ['setItem()', 'getItem()', 'removeItem()', 'saveObject()'],
-            correct: ['setItem()', 'getItem()', 'removeItem()'],
+            text: 'Які методи є статичними методами класу Promise?',
+            options: ['Promise.all()', 'Promise.race()', 'Promise.resolve()', 'Promise.then()'],
+            correct: ['Promise.all()', 'Promise.race()', 'Promise.resolve()'],
             points: 2
         },
         {
             id: 'm5',
             type: 'checkbox',
-            text: 'Які властивості використовуються для навігації по елементах DOM (ігноруючи текстові вузли)?',
-            options: ['parentElement', 'children', 'nextElementSibling', 'childNodes'],
-            correct: ['parentElement', 'children', 'nextElementSibling'],
+            text: 'Які твердження правильні щодо ключового слова await?',
+            options: [
+                'Використовується всередині async-функцій',
+                'Призупиняє виконання async-функції до завершення Promise',
+                'Повертає результат виконаного Promise',
+                'Блокує весь потік браузера назавжди'
+            ],
+            correct: [
+                'Використовується всередині async-функцій',
+                'Призупиняє виконання async-функції до завершення Promise',
+                'Повертає результат виконаного Promise'
+            ],
             points: 2
         },
         {
             id: 'm6',
             type: 'select',
-            text: 'Як правильно зберегти JavaScript-об’єкт у localStorage?',
-            options: ['Через JSON.stringify()', 'Через JSON.parse()', 'Напряму без перетворення', 'Через Object.keys()'],
-            correct: 'Через JSON.stringify()',
+            text: 'Який метод чекає виконання ВСІХ промісів і відхиляється, якщо хоча б один впав з помилкою?',
+            options: ['Promise.all()', 'Promise.race()', 'Promise.any()', 'Promise.allSettled()'],
+            correct: 'Promise.all()',
             points: 1
         },
         {
             id: 'm7',
             type: 'select',
-            text: 'Яка подія обов’язково потребує event.preventDefault(), щоб дозволити скидання елемента (drop)?',
-            options: ['dragover', 'dragstart', 'dragleave', 'dragend'],
-            correct: 'dragover',
+            text: 'Який метод повертає результат першого завершеного промісу (успішного чи з помилкою)?',
+            options: ['Promise.race()', 'Promise.all()', 'Promise.allSettled()', 'Promise.resolve()'],
+            correct: 'Promise.race()',
             points: 1
         },
         {
             id: 'm8',
             type: 'blank',
-            text: 'Заповніть пропуск для деструктуризації властивості age з об’єкта person:',
-            codeTemplate: 'const { name, ___ } = person;',
-            correct: 'age',
+            text: 'Заповніть пропуск, щоб дочекатися результату промісу в async-функції:',
+            codeTemplate: 'const data = ___ fetchData();',
+            correct: 'await',
             points: 1
         },
         {
             id: 'm9',
             type: 'blank',
-            text: 'Заповніть пропуск, щоб додати обробник події click на кнопку:',
-            codeTemplate: 'btn.___("click", handleClick);',
-            correct: 'addEventListener',
+            text: 'Заповніть пропуск, щоб перехопити помилку в async/await:',
+            codeTemplate: 'try { await load(); } ___ (err) { console.error(err); }',
+            correct: 'catch',
             points: 1
         },
         {
             id: 'm10',
             type: 'debug',
-            text: 'Виправте помилку у зверненні до CSS-властивості background-color через JS:',
-            buggyCode: 'box.style.background-color = "blue";',
-            correct: 'box.style.backgroundColor = "blue";',
+            text: 'Виправте помилку: пропущено ключове слово для використання await:',
+            buggyCode: 'function getData() { const res = await fetch("/api"); }',
+            correct: 'async function getData() { const res = await fetch("/api"); }',
             points: 2
         },
         {
             id: 'm11',
             type: 'debug',
-            text: 'Виправте помилку в отриманні даних з localStorage (потрібно перетворити рядок назад в об’єкт):',
-            buggyCode: 'const data = JSON.stringify(localStorage.getItem("results"));',
-            correct: 'const data = JSON.parse(localStorage.getItem("results"));',
+            text: 'Виправте помилку: функція-виконавець промісу не викликає resolve:',
+            buggyCode: 'const p = new Promise((resolve) => { return 42; });',
+            correct: 'const p = new Promise((resolve) => { resolve(42); });',
             points: 2
         },
         {
             id: 'm12',
             type: 'code',
-            text: 'Напишіть стрілкову функцію sum, яка приймає параметри a та b і повертає їх суму.',
-            expectedKeywords: ['sum', '=>', 'a', 'b', '+'],
+            text: 'Напишіть async-функцію load, яка чекає виконання промісу fetchUser() через await.',
+            expectedKeywords: ['async', 'load', 'await', 'fetchUser()'],
             points: 2
         },
         {
             id: 'm13',
             type: 'code',
-            text: 'Напишіть обробник події submit для змінної form, який скасовує стандартну відправку.',
-            expectedKeywords: ['form.addEventListener', 'submit', 'preventDefault()'],
+            text: 'Напишіть ланцюжок для промісу p із методами .then() та .catch().',
+            expectedKeywords: ['p.then', '.catch'],
             points: 2
         },
         {
             id: 'm14',
             type: 'dnd',
-            text: 'Встановіть відповідність між методами Object та результатом їх роботи:',
+            text: 'Встановіть відповідність між статичними методами Promise та їх поведінкою:',
             pairs: {
-                'Object.keys(obj)': 'Повертає масив ключів об’єкта',
-                'Object.values(obj)': 'Повертає масив значень об’єкта',
-                'Object.entries(obj)': 'Повертає масив пар [ключ, значення]'
+                'Promise.all()': 'Чекає всі проміси, падає при першій помилці',
+                'Promise.race()': 'Повертає результат найшвидшого промісу',
+                'Promise.allSettled()': 'Чекає всі проміси та повертає статус кожного'
             },
             points: 3
         },
         {
             id: 'm15',
             type: 'dnd',
-            text: 'Встановіть відповідність між подіями Drag & Drop та моментом їх спрацювання:',
+            text: 'Встановіть відповідність між конструкціями та їх роллю в асинхронному коді:',
             pairs: {
-                'dragstart': 'Початок перетягування елемента',
-                'dragover': 'Елемент знаходиться над зоною скидання',
-                'drop': 'Елемент скинуто у цільову зону'
+                'async': 'Оголошує асинхронну функцію',
+                'await': 'Очікує завершення промісу',
+                'try...catch': 'Перехоплює помилки в async/await'
             },
             points: 3
         }
@@ -263,148 +276,134 @@ const QUESTIONS_BANK = {
         {
             id: 'h1',
             type: 'radio',
-            text: 'У чому полягає принцип делегування подій (Event Delegation)?',
+            text: 'Що виконається першим у Event Loop: колбек із Promise.then() (microtask) чи setTimeout(..., 0) (macrotask)?',
             options: [
-                'Призначення одного обробника на батьківський елемент для обробки подій дочірніх елементів',
-                'Заборона спливання подій на всіх елементах сторінки',
-                'Виконання подій лише після повного завантаження зображень',
-                'Передача події з одного браузера в інший'
+                'Promise.then() (черга мікрозадач має вищий пріоритет)',
+                'setTimeout(..., 0) (макрозадачі завжди перші)',
+                'Вони виконуються одночасно у двох потоках',
+                'Порядок визначається випадково'
             ],
-            correct: 'Призначення одного обробника на батьківський елемент для обробки подій дочірніх елементів',
+            correct: 'Promise.then() (черга мікрозадач має вищий пріоритет)',
             points: 1
         },
         {
             id: 'h2',
             type: 'radio',
-            text: 'Яка різниця між event.target та event.currentTarget?',
-            options: [
-                'target — елемент, де сталася подія; currentTarget — елемент, на якому висить обробник',
-                'target — батьківський елемент; currentTarget — завжди document',
-                'Між ними немає жодної різниці',
-                'currentTarget працює тільки для форм'
-            ],
-            correct: 'target — елемент, де сталася подія; currentTarget — елемент, на якому висить обробник',
+            text: 'Що повертає Promise.any(), якщо всі передані проміси були відхилені?',
+            options: ['Відхилений проміс з помилкою AggregateError', 'Порожній масив []', 'null', 'undefined'],
+            correct: 'Відхилений проміс з помилкою AggregateError',
             points: 1
         },
         {
             id: 'h3',
             type: 'radio',
-            text: 'Як викликається статичний метод класу в ES6+?',
+            text: 'Чи може Promise змінити свій стан після того, як він перейшов у fulfilled?',
             options: [
-                'Безпосередньо на самому класі (ClassName.method())',
-                'Тільки через екземпляр класу (new ClassName().method())',
-                'Тільки всередині constructor()',
-                'Через ключове слово super'
+                'Ні, стан Promise змінюється лише один раз і є незмінним',
+                'Так, якщо викликати reject() пізніше',
+                'Так, за допомогою методу .reset()',
+                'Так, всередині .finally()'
             ],
-            correct: 'Безпосередньо на самому класі (ClassName.method())',
+            correct: 'Ні, стан Promise змінюється лише один раз і є незмінним',
             points: 1
         },
         {
             id: 'h4',
             type: 'checkbox',
-            text: 'Які властивості є частиною Constraint Validation API (input.validity)?',
-            options: ['valueMissing', 'typeMismatch', 'patternMismatch', 'isFormValid'],
-            correct: ['valueMissing', 'typeMismatch', 'patternMismatch'],
+            text: 'Що належить до черги мікрозадач (Microtask Queue) в Event Loop?',
+            options: ['Promise.then / catch / finally', 'queueMicrotask()', 'setTimeout()', 'setInterval()'],
+            correct: ['Promise.then / catch / finally', 'queueMicrotask()'],
             points: 2
         },
         {
             id: 'h5',
             type: 'checkbox',
-            text: 'Які твердження правильні щодо наслідування класів (extends) у JS?',
-            options: [
-                'super() викликає конструктор батьківського класу',
-                'Дочірній клас може перевизначати методи батьківського',
-                'super() потрібно викликати до використання this у конструкторі нащадка',
-                'Клас може одночасно наслідувати три інші класи через кому'
-            ],
-            correct: [
-                'super() викликає конструктор батьківського класу',
-                'Дочірній клас може перевизначати методи батьківського',
-                'super() потрібно викликати до використання this у конструкторі нащадка'
-            ],
+            text: 'Які властивості має об’єкт результату для кожного елемента в Promise.allSettled()?',
+            options: ['status', 'value (для fulfilled)', 'reason (для rejected)', 'errorCode'],
+            correct: ['status', 'value (для fulfilled)', 'reason (для rejected)'],
             points: 2
         },
         {
             id: 'h6',
             type: 'select',
-            text: 'Який метод зупиняє спливання події (Event Bubbling) вгору по DOM-дереву?',
-            options: ['event.stopPropagation()', 'event.preventDefault()', 'event.stopBubbling()', 'event.break()'],
-            correct: 'event.stopPropagation()',
+            text: 'Який метод чекає перший УСПІШНИЙ проміс, ігноруючи відхилені (поки не впадуть усі)?',
+            options: ['Promise.any()', 'Promise.race()', 'Promise.all()', 'Promise.allSettled()'],
+            correct: 'Promise.any()',
             points: 1
         },
         {
             id: 'h7',
             type: 'select',
-            text: 'Який об’єкт використовується у Drag & Drop API для передачі даних між dragstart і drop?',
-            options: ['e.dataTransfer', 'e.dragData', 'localStorage', 'FormData'],
-            correct: 'e.dataTransfer',
+            text: 'Який компонент середовища JS відповідає за перенесення задач із черг у Call Stack, коли стек порожній?',
+            options: ['Event Loop', 'Garbage Collector', 'DOM Parser', 'CSSOM'],
+            correct: 'Event Loop',
             points: 1
         },
         {
             id: 'h8',
             type: 'blank',
-            text: 'Заповніть пропуск, щоб клас Student наслідував клас Person:',
-            codeTemplate: 'class Student ___ Person { }',
-            correct: 'extends',
+            text: 'Заповніть пропуск, щоб створити одразу відхилений проміс із помилкою:',
+            codeTemplate: 'const failed = Promise.___(new Error("Fail"));',
+            correct: 'reject',
             points: 1
         },
         {
             id: 'h9',
             type: 'blank',
-            text: 'Заповніть пропуск, щоб перетворити FormData у звичайний JS-об’єкт:',
-            codeTemplate: 'const data = Object.___(new FormData(form));',
-            correct: 'fromEntries',
+            text: 'Заповніть пропуск, щоб додати функцію безпосередньо в чергу мікрозадач:',
+            codeTemplate: '___(() => console.log("microtask"));',
+            correct: 'queueMicrotask',
             points: 1
         },
         {
             id: 'h10',
             type: 'debug',
-            text: 'Виправте помилку в конструкторі дочірнього класу (порушено порядок виклику super):',
-            buggyCode: 'constructor(name, group) { this.group = group; super(name); }',
-            correct: 'constructor(name, group) { super(name); this.group = group; }',
+            text: 'Виправте помилку в ланцюжку промісів (забули повернути значення для наступного then):',
+            buggyCode: 'Promise.resolve(2).then(x => { x * 2; }).then(console.log);',
+            correct: 'Promise.resolve(2).then(x => { return x * 2; }).then(console.log);',
             points: 2
         },
         {
             id: 'h11',
             type: 'debug',
-            text: 'Виправте помилку в методі reduce для підрахунку суми чисел масиву arr:',
-            buggyCode: 'const total = arr.reduce((acc, num) => acc + num);',
-            correct: 'const total = arr.reduce((acc, num) => acc + num, 0);',
+            text: 'Виправте помилку: Promise.all очікує масив промісів, а не окремі аргументи:',
+            buggyCode: 'Promise.all(p1, p2);',
+            correct: 'Promise.all([p1, p2]);',
             points: 2
         },
         {
             id: 'h12',
             type: 'code',
-            text: 'Напишіть метод filter для масиву nums, який залишить лише парні числа.',
-            expectedKeywords: ['nums.filter', '% 2 === 0'],
+            text: 'Напишіть функцію delay(ms), яка повертає Promise і викликає resolve через ms мілісекунд.',
+            expectedKeywords: ['new Promise', 'setTimeout', 'resolve', 'ms'],
             points: 2
         },
         {
             id: 'h13',
             type: 'code',
-            text: 'Напишіть оголошення класу Car з конструктором, який приймає model і записує у this.model.',
-            expectedKeywords: ['class Car', 'constructor', 'this.model'],
+            text: 'Напишіть паралельне очікування двох промісів p1 та p2 за допомогою Promise.all та await.',
+            expectedKeywords: ['await', 'Promise.all', '[p1, p2]'],
             points: 2
         },
         {
             id: 'h14',
             type: 'dnd',
-            text: 'Встановіть відповідність між методами масивів та їх призначенням:',
+            text: 'Встановіть відповідність між елементами Event Loop та їх призначенням:',
             pairs: {
-                'filter()': 'Повертає новий масив елементів, що пройшли перевірку',
-                'reduce()': 'Зводить масив до одного підсумкового значення',
-                'find()': 'Повертає перший елемент, що відповідає умові'
+                'Call Stack': 'Стек викликів синхронного коду',
+                'Microtask Queue': 'Черга для Promise.then() та queueMicrotask()',
+                'Macrotask Queue': 'Черга для setTimeout() та подій UI'
             },
             points: 3
         },
         {
             id: 'h15',
             type: 'dnd',
-            text: 'Встановіть відповідність між методами валідації форми та їх дією:',
+            text: 'Встановіть відповідність між викликом та порядком виконання (1 — перший, 3 — останній):',
             pairs: {
-                'input.checkValidity()': 'Повертає true або false для поля',
-                'input.setCustomValidity()': 'Встановлює власне повідомлення про помилку',
-                'input.validity.valid': 'Булева властивість загальної валідності поля'
+                'console.log(1)': '1 — виконується синхронно одразу',
+                'Promise.resolve().then(() => log(2))': '2 — мікрозадача після синхронного коду',
+                'setTimeout(() => log(3), 0)': '3 — макрозадача після мікрозадач'
             },
             points: 3
         }
